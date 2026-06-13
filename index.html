@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TLAČÍM — 3D tlač na zákazku Nové Mesto nad Váhom</title>
+  <meta name="description" content="3D tlač na zákazku v Novom Meste nad Váhom a okolí. Modelovanie, prototypy, náhradné diely, darčeky — čo potrebuješ vytlačiť, vytlačíme.">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      color:#2d2d2d;line-height:1.6;background:#f5f7fa
+    }
+    .container{max-width:960px;margin:0 auto;padding:0 20px}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto}
+
+    /* ===== HERO ===== */
+    .hero{
+      position:relative;min-height:80vh;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#1a2a4a 0%,#2a4a7a 50%,#1a3a5a 100%)
+    }
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(20,35,60,.94),rgba(35,60,90,.85))}
+    .hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:20px;max-width:700px}
+    .hero-content h1{color:#fff;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;line-height:1.15;margin-bottom:.6rem}
+    .hero-sub{font-size:clamp(.95rem,2.5vw,1.15rem);color:rgba(255,255,255,.85);margin-bottom:2rem}
+    .hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+    .btn{
+      display:inline-block;padding:.85rem 2rem;border-radius:30px;font-weight:600;font-size:.95rem;
+      transition:all .2s;cursor:pointer
+    }
+    .btn-primary{background:#5a8fd4;color:#fff;border:2px solid #5a8fd4}
+    .btn-primary:hover{background:#4a7fc4;border-color:#4a7fc4}
+    .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.8)}
+    .btn-outline:hover{background:rgba(255,255,255,.15)}
+
+    /* ===== SECTIONS ===== */
+    .section{padding:4rem 0}
+    .section-alt{background:#eef1f5}
+    h2{
+      font-size:clamp(1.3rem,3vw,1.6rem);font-weight:700;text-align:center;margin-bottom:1.5rem;
+      padding-bottom:.75rem;position:relative
+    }
+    h2::after{
+      content:'';display:block;width:50px;height:3px;background:#5a8fd4;margin:.75rem auto 0;border-radius:2px
+    }
+    h3{font-size:1.1rem;font-weight:600;margin-bottom:.35rem}
+    p{margin-bottom:1rem;color:#4a4a4a}
+    .text-center{text-align:center}
+    .text-muted{color:#888;font-size:.9rem}
+    .mt-2{margin-top:1.5rem}
+
+    /* ===== ABOUT ===== */
+    .split{display:flex;gap:2.5rem;align-items:center}
+    .split-text{flex:1}
+    .checklist{list-style:none;margin-top:.5rem}
+    .checklist li{padding:.3rem 0;font-size:.95rem;color:#3a5a8a}
+
+    .profile-img-placeholder{
+      flex:0 0 220px;aspect-ratio:1;border-radius:50%;
+      background:linear-gradient(135deg,#d0d8e8,#b0c0d8);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;color:#3a5a8a;font-size:.85rem;border:3px solid #5a8fd4
+    }
+    .profile-img-placeholder span{font-size:3rem;margin-bottom:.3rem}
+
+    /* ===== STEPS ===== */
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.5rem}
+    .step{
+      background:#fff;border-radius:16px;padding:1.5rem;text-align:center;
+      box-shadow:0 2px 12px rgba(0,0,0,.04)
+    }
+    .step-num{
+      display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;
+      border-radius:50%;background:#5a8fd4;color:#fff;font-weight:700;margin-bottom:.75rem
+    }
+
+    /* ===== PRICES ===== */
+    .price-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+    .card{
+      background:#fff;border-radius:16px;padding:2rem 1.5rem;text-align:center;
+      box-shadow:0 2px 12px rgba(0,0,0,.04);border:1px solid #dde3ea;transition:transform .2s
+    }
+    .card:hover{transform:translateY(-4px)}
+    .card-icon{font-size:2.2rem;margin-bottom:.5rem}
+    .card-price{font-size:1.4rem;font-weight:700;color:#5a8fd4;margin:.5rem 0}
+
+    /* ===== MATERIALS ===== */
+    .materials{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-top:1.5rem}
+    .material-item{
+      background:#fff;border-radius:12px;padding:1.2rem 1rem;text-align:center;
+      border:1px solid #dde3ea;box-shadow:0 1px 6px rgba(0,0,0,.03)
+    }
+    .material-item .mat-icon{font-size:1.8rem;display:block;margin-bottom:.3rem}
+    .material-item .mat-name{font-weight:600;font-size:.9rem}
+    .material-item .mat-desc{font-size:.8rem;color:#888;margin-top:.2rem}
+
+    /* ===== CONTACT ===== */
+    .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:2rem 0}
+    .contact-card{
+      background:#fff;border-radius:16px;padding:1.5rem;text-align:center;
+      box-shadow:0 2px 12px rgba(0,0,0,.04);border:1px solid #dde3ea;transition:transform .2s
+    }
+    .contact-card:hover{transform:translateY(-4px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+    .contact-icon{font-size:1.8rem;display:block;margin-bottom:.3rem}
+    .contact-label{font-weight:600;font-size:.92rem;display:block}
+    .contact-detail{font-size:.85rem;color:#5a8fd4;display:block;margin-top:.2rem}
+
+    .contact-note{
+      background:#e8f0fe;border:1px solid #b8cce8;border-radius:12px;padding:1rem 1.5rem;
+      text-align:center;font-size:.9rem
+    }
+    .contact-note p{margin:0;color:#3a5a8a}
+
+    /* ===== GALLERY PLACEHOLDER ===== */
+    .gallery-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;
+      margin-top:1.5rem
+    }
+    .gallery-item{
+      background:#e0e5ec;border:2px dashed #b0b8c8;border-radius:12px;padding:2rem 1rem;
+      text-align:center;color:#888;aspect-ratio:4/3;
+      display:flex;flex-direction:column;align-items:center;justify-content:center
+    }
+    .gallery-item span{font-size:2rem;display:block;margin-bottom:.4rem}
+
+    /* ===== FOOTER ===== */
+    .footer{background:#1a2a4a;color:rgba(255,255,255,.75);text-align:center;padding:2rem 0;font-size:.85rem}
+    .footer p{color:rgba(255,255,255,.75);margin-bottom:.5rem}
+    .footer-small{opacity:.6}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:640px){
+      .section{padding:2.5rem 0}
+      .split{flex-direction:column;text-align:center}
+      .profile-img-placeholder{flex:none;width:160px;margin:0 auto}
+      .checklist{text-align:left}
+      .card{padding:1.5rem 1rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Nápad vytlačíme.<br>Doslova.</h1>
+    <p class="hero-sub">
+      3D tlač na zákazku — prototypy, náhradné diely, darčeky, dekorácie.<br>
+      Pošleš model, ja ho vytlačím. Alebo vymodelujeme spolu.
+    </p>
+    <div class="hero-cta">
+      <a href="#kontakt" class="btn btn-primary">Napíš mi</a>
+      <a href="#ako-fungujem" class="btn btn-outline">Ako to funguje</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== O MNIE ===== -->
+<section class="section" id="o-mne">
+  <div class="container">
+    <h2>Nie som fabrika. Som človek s 3D tlačiarňou.</h2>
+    <div class="split">
+      <div class="split-text">
+        <p>
+          Volám sa <strong>Marek</strong>. Bývam v okrese <strong>Nové Mesto nad Váhom</strong>
+          a venujem sa 3D tlači na zákazku — od drobných náhradných dielov až po zložitejšie modely.
+        </p>
+        <p>
+          Mám rád, keď sa z nápadu stane niečo hmatateľné. Pošleš STL súbor, ja ho
+          pripravím a vytlačím. Ak návrh nemáš, viem pomôcť aj s modelovaním.
+        </p>
+        <ul class="checklist">
+          <li>✔ 3D tlač podľa tvojho modelu (STL, OBJ, 3MF)</li>
+          <li>✔ Modelovanie a návrhy na zákazku</li>
+          <li>✔ Náhradné diely, ktoré už nekúpiš</li>
+          <li>✔ Darčeky, hračky, dekorácie, funkčné modely</li>
+          <li>✔ Konzultácia — čo a z čoho vytlačiť</li>
+        </ul>
+      </div>
+      <div class="profile-img-placeholder">
+        <span>🧑‍💻</span>
+        <p style="color:#3a5a8a;margin:0;font-size:.8rem">Tvoja fotka</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AKO TO FUNGUJE ===== -->
+<section class="section section-alt" id="ako-fungujem">
+  <div class="container">
+    <h2>Ako to funguje</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Ozveš sa</h3>
+        <p style="margin:0">Instagram, SMS, email — pošli čo potrebuješ vytlačiť. Aj keď máš len nápad.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Dohodneme sa</h3>
+        <p style="margin:0">Poviem či sa to dá vytlačiť, z čoho a za koľko. Typicky 5–50 € podľa veľkosti a zložitosti.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Vytlačím</h3>
+        <p style="margin:0">Model spracujem, nastavím tlač a spustím. Sledujem kvalitu počas celej tlače.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <h3>Preberieš</h3>
+        <p style="margin:0">Pošlem fotku hotového kúsku, dohodneme odovzdanie. Platba pri prevzatí.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CENY ===== -->
+<section class="section" id="ceny">
+  <div class="container">
+    <h2>Orientačné ceny</h2>
+    <p class="text-center text-muted">Cena závisí od veľkosti, zložitosti, materiálu a času tlače.</p>
+    <div class="price-cards">
+      <div class="card">
+        <div class="card-icon">🎲</div>
+        <h3>Malý model</h3>
+        <div class="card-price">5–15 €</div>
+        <p style="margin:0">Kľúčenky, prívesky, malé náhradné diely, stojany na telefón</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <h3>Stredný model</h3>
+        <div class="card-price">15–30 €</div>
+        <p style="margin:0">Funkčné diely, krabičky, držiaky, hračky, sošky</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏗️</div>
+        <h3>Veľký / zložitý</h3>
+        <div class="card-price">30–60+ €</div>
+        <p style="margin:0">Väčšie projekty, viacdielne modely, mechanické súčiastky</p>
+      </div>
+    </div>
+    <p class="text-center text-muted mt-2">Cena zahŕňa prípravu modelu, materiál a tlač. Modelovanie na zákazku podľa dohody.</p>
+  </div>
+</section>
+
+<!-- ===== MATERIÁLY ===== -->
+<section class="section section-alt" id="materialy">
+  <div class="container">
+    <h2>Materiály, s ktorými pracujem</h2>
+    <p class="text-center text-muted">Každý materiál má iné vlastnosti — poradím, čo je na tvoju vec najlepšie.</p>
+    <div class="materials">
+      <div class="material-item">
+        <span class="mat-icon">🧵</span>
+        <span class="mat-name">PLA</span>
+        <span class="mat-desc">Základný, pevný, ľahko tlačiteľný — na dekorácie, hračky, krabičky</span>
+      </div>
+      <div class="material-item">
+        <span class="mat-icon">💪</span>
+        <span class="mat-name">PETG</span>
+        <span class="mat-desc">Pevnejší, odolnejší — funkčné diely, držiaky, mechanické súčiastky</span>
+      </div>
+      <div class="material-item">
+        <span class="mat-icon">🦾</span>
+        <span class="mat-name">ABS/ASA</span>
+        <span class="mat-desc">Technický plast — automobilové diely, vonkajšie použitie</span>
+      </div>
+      <div class="material-item">
+        <span class="mat-icon">🧊</span>
+        <span class="mat-name">TPU</span>
+        <span class="mat-desc">Flexibilný, gumený — tesnenia, nárazníky, púzdra</span>
+      </div>
+      <div class="material-item">
+        <span class="mat-icon">✨</span>
+        <span class="mat-name">PLA Silk</span>
+        <span class="mat-desc">Hodvábny lesk — darčeky, vázy, dekoračné predmety</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALÉRIA ===== -->
+<section class="section" id="galeria">
+  <div class="container">
+    <h2>Čo som vytlačil</h2>
+    <p class="text-center text-muted">Fotky reálnych výtlačkov pridám čoskoro.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <span>🖨️</span>
+        <p style="margin:0;font-size:.8rem">Tvoja fotka tu</p>
+      </div>
+      <div class="gallery-item">
+        <span>🖨️</span>
+        <p style="margin:0;font-size:.8rem">Tvoja fotka tu</p>
+      </div>
+      <div class="gallery-item">
+        <span>🖨️</span>
+        <p style="margin:0;font-size:.8rem">Tvoja fotka tu</p>
+      </div>
+      <div class="gallery-item">
+        <span>🖨️</span>
+        <p style="margin:0;font-size:.8rem">Tvoja fotka tu</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KONTAKT ===== -->
+<section class="section section-alt" id="kontakt">
+  <div class="container">
+    <h2>Ozvi sa</h2>
+    <p class="text-center">Pošli správu — čo potrebuješ vytlačiť, vymodelovať alebo len poradiť.</p>
+    <div class="contact-grid">
+      <a href="https://instagram.com/tu_kosi_marek" target="_blank" rel="noopener" class="contact-card">
+        <span class="contact-icon">📷</span>
+        <span class="contact-label">Instagram</span>
+        <span class="contact-detail">@tu_kosi_marek</span>
+      </a>
+      <a href="tel:+421911272260" class="contact-card">
+        <span class="contact-icon">📱</span>
+        <span class="contact-label">Telefón / WhatsApp</span>
+        <span class="contact-detail">0911 272 260</span>
+      </a>
+      <a href="mailto:marek-tlaci@proton.me" class="contact-card">
+        <span class="contact-icon">✉️</span>
+        <span class="contact-label">Email</span>
+        <span class="contact-detail">marek-tlaci@proton.me</span>
+      </a>
+    </div>
+    <div class="contact-note">
+      <p>
+        ⚠️ Nie som registrovaný podnikateľ. Služby poskytujem príležitostne
+        ako fyzická osoba. Platba v hotovosti alebo prevodom.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <p>
+      Nie som registrovaný podnikateľ. Služby poskytujem príležitostne ako fyzická osoba
+      v súlade so zákonom č. 595/2003 Z. z. o dani z príjmov, §9(1)(g).
+    </p>
+    <p class="footer-small">© 2025 — TLAČÍM, Nové Mesto nad Váhom</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.psd
+*.ai
+# Keep only if you want to track images — by default they're generated/collected
+.DS_Store
+Thumbs.db
+*.pyc
+__pycache__/
