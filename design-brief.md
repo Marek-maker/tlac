@@ -1,4 +1,4 @@
-# 🖨️ TLAČÍM — @tu_kosi_marek
+# 🖨️ TLAČÍM — @tu_tlaci_marek
 ## Design Brief — 3D tlač na zákazku
 
 ---
@@ -18,7 +18,7 @@
 | Atribút | Hodnota |
 |---------|---------|
 | Názov | **TLAČÍM** |
-| Instagram | **@tu_kosi_marek** (pod centrom účtov @kosi_marek) |
+| Instagram | **@tu_tlaci_marek** (pod centrom účtov @kosi_marek) |
 | Meno | Marek |
 | Lokalita | **Nové Mesto nad Váhom** a okolie |
 | Telefón | **0911 272 260** |
